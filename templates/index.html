@@ -1,0 +1,35 @@
+{% extends 'layout.html' %}
+
+{% block title %}Home - Book App{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Welcome to the Book App!</h1>
+
+<p>Browse our collection of books. Please log in or register to manage your profile.</p>
+
+<h2 class="mt-5">Recently Added Books</h2>
+<div class="row">
+    {% for book in books %}
+        <div class="col-md-3 mb-4">
+            <div class="card h-100">
+                {% if book.cover_image %}
+                    <img src="{{ url_for('static', filename=book.cover_image) }}" class="card-img-top" alt="{{ book.title }}" style="object-fit: cover; height: 200px;">
+                {% else %}
+                     <img src="{{ url_for('static', filename='images/default_book.png') }}" class="card-img-top" alt="No Cover" style="object-fit: cover; height: 200px;">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ book.title }}</h5>
+                    <p class="card-text"><small class="text-muted">by {{ book.author }}</small></p>
+                    {# Add a link to view book details if you implement that route later #}
+                    {# <a href="{{ url_for('view_book', book_id=book.id) }}" class="btn btn-primary">View Details</a> #}
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="col-12">
+            <p>No books available yet.</p>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

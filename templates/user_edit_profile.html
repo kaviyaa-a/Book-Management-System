@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<h1>Edit Profile</h1>
+
+{% if user %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('user_edit_profile') }}">
+                         <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            {# Use value from 'user' dictionary passed to the template #}
+                            <input type="text" class="form-control" id="username" name="username" value="{{ user.username }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email address</label>
+                            {# Use value from 'user' dictionary passed to the template #}
+                            <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" required>
+                        </div>
+                         <hr>
+                        <p>Leave password fields blank if you don't want to change your password.</p>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">New Password (Optional)</label>
+                            <input type="password" class="form-control" id="password" name="password">
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirm_password" class="form-label">Confirm New Password</label>
+                            <input type="password" class="form-control" id="confirm_password" name="confirm_password">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <a href="{{ url_for('user_profile') }}" class="btn btn-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <p>Could not load user profile data for editing.</p>
+{% endif %}
+
+{% endblock %}

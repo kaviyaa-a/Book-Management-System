@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+
+{% block title %}Add New Book - Admin{% endblock %}
+
+{% block content %}
+<h1>Add New Book</h1>
+
+<form method="POST" action="{{ url_for('admin_add_book') }}" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input type="text" class="form-control" id="title" name="title" required value="{{ request.form.title if request.method == 'POST' else '' }}">
+    </div>
+    <div class="mb-3">
+        <label for="author" class="form-label">Author</label>
+        <input type="text" class="form-control" id="author" name="author" required value="{{ request.form.author if request.method == 'POST' else '' }}">
+    </div>
+    <div class="mb-3">
+        <label for="isbn" class="form-label">ISBN (Optional)</label>
+        <input type="text" class="form-control" id="isbn" name="isbn" value="{{ request.form.isbn if request.method == 'POST' else '' }}">
+    </div>
+     <div class="mb-3">
+        <label for="description" class="form-label">Description (Optional)</label>
+        <textarea class="form-control" id="description" name="description" rows="3">{{ request.form.description if request.method == 'POST' else '' }}</textarea>
+    </div>
+     <div class="mb-3">
+        <label for="cover_image" class="form-label">Book Cover Image (Optional)</label>
+        <input type="file" class="form-control" id="cover_image" name="cover_image" accept="image/*">
+    </div>
+    <button type="submit" class="btn btn-primary">Add Book</button>
+    <a href="{{ url_for('admin_books') }}" class="btn btn-secondary">Cancel</a>
+</form>
+
+{% endblock %}

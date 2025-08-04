@@ -1,0 +1,7 @@
+/* static/css/style.css */
+/* Add custom styles here if necessary */
+.card-img-top {
+    width: 100%; /* Make images fill the card width */
+    height: 200px; /* Fixed height for consistent card layout */
+    object-fit: cover; /* Crop image to cover the area */
+}
